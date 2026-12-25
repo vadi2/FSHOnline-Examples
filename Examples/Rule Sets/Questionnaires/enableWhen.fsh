@@ -1,9 +1,21 @@
+// @Name: Questionnaire enableWhen
+// @Description: Rule sets to show a question only when another question has a given answer
+
+Alias: SCT = http://snomed.info/sct
+
 // this question will only be shown when another question has been answered as 'true'
+RuleSet: enableWhenTrue(question)
+* enableWhen
+  * question = "{question}"
+  * operator = #=
+  * answerBoolean = true
+
+// this question will only be shown when another question has been answered with the given code
 RuleSet: enableWhenCode(question, code)
 * enableWhen
   * question = "{question}"
   * operator = #=
-  * answerBoolean = {code}
+  * answerCoding = {code}
 
 RuleSet: enableWhenComorbidity(code)
 * insert enableWhenCode(comorbidities, {code})
@@ -42,7 +54,7 @@ Description: "Test Questionnaire to demonstrate enableWhen"
     * type = #integer
     * text = "So how old are you?"
     * required = true
-    * insert enableWhenCode(age-known, true)
+    * insert enableWhenTrue(age-known)
 
   * item[+]
     * linkId = "comorbidities"
